@@ -1,0 +1,1459 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>无限资源 — 填平匮乏，直视命运</title>
+    <meta name="description"
+        content="我们这一代人要用技术填平世间所有的饥饿与匮乏。长寿逃逸速度、泛计算费米估算 — 文明天梯榜。">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --color-green: #3ecf8e;
+            --color-green-link: #00c573;
+            --color-green-border: rgba(62, 207, 142, 0.3);
+            --color-near-black: #0f0f0f;
+            --color-dark: #171717;
+            --color-dark-border: #242424;
+            --color-border-dark: #2e2e2e;
+            --color-mid-border: #363636;
+            --color-border-light: #393939;
+            --color-mid-gray: #898989;
+            --color-light-gray: #b4b4b4;
+            --color-off-white: #fafafa;
+            --color-glass-dark: rgba(41, 41, 41, 0.84);
+            --font-primary: 'Inter', system-ui, -apple-system, 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            --font-mono: 'Source Code Pro', 'Office Code Pro', Menlo, monospace;
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+        }
+
+        html::-webkit-scrollbar {
+            display: none;
+        }
+
+        body {
+            width: 100%;
+            min-height: 100vh;
+            background: #000;
+            font-family: var(--font-primary);
+            font-size: 16px;
+            font-weight: 400;
+            line-height: 1.5;
+            color: var(--color-off-white);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        canvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+            position: fixed;
+            top: 0;
+            left: 0;
+        }
+
+        #particleCanvas {
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        /* ===== HERO SPACER ===== */
+        .hero-spacer {
+            height: 100vh;
+            position: relative;
+            z-index: 3;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            pointer-events: none;
+        }
+
+        .hero-text {
+            text-align: center;
+            max-width: 800px;
+            padding: 0 32px;
+            pointer-events: auto;
+        }
+
+        .hero-manifesto {
+            font-family: var(--font-primary);
+            font-size: 36px;
+            font-weight: 400;
+            line-height: 1.25;
+            color: var(--color-off-white);
+            margin-bottom: 0;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: heroFadeIn 2s ease forwards 0.8s;
+        }
+
+        .hero-manifesto .hero-em {
+            color: var(--color-green);
+        }
+
+        .hero-manifesto-sub {
+            font-family: var(--font-primary);
+            font-size: 20px;
+            font-weight: 400;
+            line-height: 1.56;
+            color: var(--color-light-gray);
+            margin-top: 24px;
+            opacity: 0;
+            transform: translateY(16px);
+            animation: heroFadeIn 2s ease forwards 1.4s;
+        }
+
+        @keyframes heroFadeIn {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ===== SCROLL INDICATOR ===== */
+        .scroll-indicator {
+            position: fixed;
+            bottom: 32px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            opacity: 0.7;
+            transition: opacity 0.5s ease;
+            pointer-events: none;
+        }
+
+        .scroll-indicator.hidden {
+            opacity: 0;
+        }
+
+        .scroll-indicator-text {
+            font-family: var(--font-mono);
+            font-size: 11px;
+            color: var(--color-mid-gray);
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+        }
+
+        .scroll-indicator-arrow {
+            width: 16px;
+            height: 16px;
+            border-right: 1px solid var(--color-mid-gray);
+            border-bottom: 1px solid var(--color-mid-gray);
+            transform: rotate(45deg);
+            animation: bounceArrow 2s ease-in-out infinite;
+        }
+
+        @keyframes bounceArrow {
+            0%, 100% { transform: rotate(45deg) translateY(0); }
+            50% { transform: rotate(45deg) translateY(6px); }
+        }
+
+        /* ===== CONTENT SECTION ===== */
+        .content-section {
+            position: relative;
+            z-index: 5;
+            background: linear-gradient(to bottom, transparent 0%, rgba(15, 15, 15, 0.9) 80px, var(--color-near-black) 300px);
+            min-height: 100vh;
+            padding: 128px 40px 96px;
+        }
+
+        .content-inner {
+            max-width: 960px;
+            margin: 0 auto;
+        }
+
+        /* ===== SECTION LAYOUT ===== */
+        .section-block {
+            margin-bottom: 96px;
+        }
+
+        .section-label {
+            font-family: var(--font-mono);
+            font-size: 12px;
+            font-weight: 400;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            color: var(--color-green);
+            margin-bottom: 16px;
+        }
+
+        .section-heading {
+            font-family: var(--font-primary);
+            font-size: 36px;
+            font-weight: 400;
+            line-height: 1.25;
+            color: var(--color-off-white);
+            margin-bottom: 16px;
+        }
+
+        .section-desc {
+            font-size: 16px;
+            font-weight: 400;
+            line-height: 1.56;
+            color: var(--color-light-gray);
+            margin-bottom: 48px;
+            max-width: 720px;
+        }
+
+        .section-divider {
+            border: none;
+            border-top: 1px solid var(--color-dark-border);
+            margin: 0 auto 96px;
+            max-width: 960px;
+        }
+
+        /* ===== CARDS ===== */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+            margin-bottom: 48px;
+        }
+
+        .card {
+            background: rgba(20, 20, 20, 0.85);
+            border: 1px solid var(--color-border-dark);
+            border-radius: 16px;
+            padding: 28px;
+            transition: border-color 0.25s ease;
+        }
+
+        .card:hover {
+            border-color: var(--color-mid-border);
+        }
+
+        .card-green:hover {
+            border-color: var(--color-green-border);
+        }
+
+        .card-icon {
+            font-size: 28px;
+            margin-bottom: 16px;
+            display: block;
+        }
+
+        .card-title {
+            font-family: var(--font-primary);
+            font-size: 20px;
+            font-weight: 400;
+            line-height: 1.33;
+            letter-spacing: -0.16px;
+            margin-bottom: 8px;
+            color: var(--color-off-white);
+        }
+
+        .card-desc {
+            font-size: 14px;
+            color: var(--color-mid-gray);
+            line-height: 1.6;
+            font-weight: 400;
+        }
+
+        .card-token {
+            font-family: var(--font-mono);
+            font-size: 14px;
+            font-weight: 400;
+            color: var(--color-green);
+            margin-bottom: 12px;
+            display: block;
+        }
+
+        /* ===== FORMULA ===== */
+        .formula-block {
+            background: rgba(20, 20, 20, 0.85);
+            border: 1px solid var(--color-green-border);
+            border-radius: 16px;
+            padding: 32px;
+            margin-bottom: 48px;
+            text-align: center;
+        }
+
+        .formula-label {
+            font-family: var(--font-mono);
+            font-size: 11px;
+            font-weight: 400;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            color: var(--color-green);
+            margin-bottom: 16px;
+        }
+
+        .formula-text {
+            font-family: var(--font-mono);
+            font-size: 16px;
+            font-weight: 400;
+            color: var(--color-off-white);
+            line-height: 1.6;
+            word-break: break-word;
+        }
+
+        .formula-text .sym {
+            color: var(--color-green);
+        }
+
+        .formula-text .note {
+            color: var(--color-mid-gray);
+            font-size: 13px;
+        }
+
+        /* ===== LADDER TABLE ===== */
+        .ladder-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 48px;
+        }
+
+        .ladder-table th {
+            font-family: var(--font-mono);
+            font-size: 11px;
+            font-weight: 400;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            color: var(--color-mid-gray);
+            text-align: left;
+            padding: 12px 16px;
+            border-bottom: 1px solid var(--color-border-dark);
+        }
+
+        .ladder-table td {
+            font-family: var(--font-primary);
+            font-size: 15px;
+            font-weight: 400;
+            color: var(--color-off-white);
+            padding: 16px;
+            border-bottom: 1px solid var(--color-dark-border);
+            vertical-align: top;
+        }
+
+        .ladder-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .ladder-table .ladder-rank {
+            font-family: var(--font-mono);
+            font-size: 14px;
+            color: var(--color-mid-gray);
+            width: 48px;
+            text-align: center;
+        }
+
+        .ladder-table .ladder-icon {
+            width: 40px;
+            text-align: center;
+            font-size: 20px;
+        }
+
+        .ladder-table .ladder-name {
+            font-weight: 400;
+            color: var(--color-off-white);
+        }
+
+        .ladder-table .ladder-tokens {
+            font-family: var(--font-mono);
+            font-size: 14px;
+            color: var(--color-green);
+            white-space: nowrap;
+        }
+
+        .ladder-table .ladder-nature {
+            font-size: 13px;
+            color: var(--color-mid-gray);
+            line-height: 1.5;
+            max-width: 320px;
+        }
+
+        .ladder-table tr.ladder-highlight td {
+            background: rgba(62, 207, 142, 0.04);
+            border-bottom-color: var(--color-green-border);
+        }
+
+        /* ===== INSIGHT BLOCK ===== */
+        .insight-block {
+            background: rgba(20, 20, 20, 0.85);
+            border: 1px solid var(--color-border-dark);
+            border-left: 3px solid var(--color-green);
+            border-radius: 0 16px 16px 0;
+            padding: 32px;
+            margin-bottom: 48px;
+        }
+
+        .insight-title {
+            font-family: var(--font-primary);
+            font-size: 20px;
+            font-weight: 400;
+            color: var(--color-off-white);
+            margin-bottom: 16px;
+            line-height: 1.33;
+        }
+
+        .insight-body {
+            font-size: 15px;
+            font-weight: 400;
+            line-height: 1.7;
+            color: var(--color-light-gray);
+        }
+
+        .insight-body strong {
+            color: var(--color-off-white);
+            font-weight: 500;
+        }
+
+        .insight-body .green {
+            color: var(--color-green);
+        }
+
+        /* ===== BOTTLENECK ===== */
+        .bottleneck-block {
+            background: rgba(20, 20, 20, 0.85);
+            border: 1px solid var(--color-border-dark);
+            border-radius: 16px;
+            padding: 32px;
+            margin-bottom: 48px;
+        }
+
+        .bottleneck-label {
+            font-family: var(--font-mono);
+            font-size: 11px;
+            font-weight: 400;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            color: hsl(348, 60%, 50%);
+            margin-bottom: 12px;
+        }
+
+        .bottleneck-text {
+            font-size: 15px;
+            font-weight: 400;
+            line-height: 1.7;
+            color: var(--color-light-gray);
+        }
+
+        .bottleneck-text strong {
+            color: var(--color-off-white);
+            font-weight: 500;
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            position: relative;
+            z-index: 5;
+            text-align: center;
+            padding: 40px 24px;
+            background: var(--color-near-black);
+            border-top: 1px solid var(--color-dark-border);
+            color: var(--color-mid-gray);
+            font-size: 12px;
+            font-weight: 400;
+            letter-spacing: 0.3px;
+        }
+
+        .footer a {
+            color: var(--color-green-link);
+            text-decoration: none;
+        }
+
+        /* ===== SCROLLBAR ===== */
+        ::-webkit-scrollbar { width: 4px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: var(--color-border-dark); border-radius: 2px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--color-mid-border); }
+
+        /* ===== LOADING ===== */
+        #loading {
+            position: fixed;
+            inset: 0;
+            z-index: 100;
+            background: var(--color-near-black);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-primary);
+            color: var(--color-mid-gray);
+            transition: opacity 0.8s ease;
+        }
+
+        #loading.hide {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .loader-ring {
+            width: 40px;
+            height: 40px;
+            border: 2px solid var(--color-border-dark);
+            border-top-color: var(--color-green);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-bottom: 16px;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .loader-text {
+            font-family: var(--font-mono);
+            font-size: 12px;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .hero-manifesto {
+                font-size: 24px;
+            }
+            .hero-manifesto-sub {
+                font-size: 16px;
+            }
+            .content-section {
+                padding: 80px 20px 60px;
+            }
+            .section-heading {
+                font-size: 28px;
+            }
+            .card-grid {
+                grid-template-columns: 1fr;
+                gap: 16px;
+            }
+            .ladder-table .ladder-nature {
+                display: none;
+            }
+            .ladder-table td, .ladder-table th {
+                padding: 12px 8px;
+                font-size: 13px;
+            }
+            .formula-text {
+                font-size: 13px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-manifesto {
+                font-size: 20px;
+            }
+            .section-heading {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="loading">
+        <div class="loader-ring"></div>
+        <div class="loader-text">Initializing</div>
+    </div>
+
+    <canvas id="particleCanvas"></canvas>
+
+    <!-- Hero: first screen — manifesto over animated wallpaper -->
+    <div class="hero-spacer">
+        <div class="hero-text">
+            <h1 class="hero-manifesto">
+                我们这一代人要用技术<span class="hero-em">填平</span>世间所有的饥饿与匮乏。
+            </h1>
+            <p class="hero-manifesto-sub">
+                只有踩在无限资源的肩膀上，人类这个渺小的物种，才有底气去直视那个掌管生老病死的终极命运。
+            </p>
+        </div>
+    </div>
+
+    <!-- Scroll-down indicator -->
+    <div class="scroll-indicator" id="scrollIndicator">
+        <span class="scroll-indicator-text">Scroll</span>
+        <div class="scroll-indicator-arrow"></div>
+    </div>
+
+    <!-- ===== CONTENT ===== -->
+    <div class="content-section" id="contentSection">
+        <div class="content-inner">
+
+            <!-- ========== SECTION 1: 长寿逃逸速度 ========== -->
+            <div class="section-block">
+                <div class="section-label">01 / Longevity Escape Velocity</div>
+                <h2 class="section-heading">长寿逃逸速度</h2>
+                <p class="section-desc">
+                    每过去一年，如果科学技术能让人的预期寿命延长<strong>超过</strong>一年，人类就在理论上跨过了"永生"的临界点。这个概念被称为<strong>长寿逃逸速度（Longevity Escape Velocity, LEV）</strong>。
+                </p>
+
+                <p class="section-desc" style="margin-bottom: 24px;">
+                    解决衰老问题的本质，是用 AI 逆向破解 40 亿年进化堆积的生物学"面条代码"。我们可以用 Token —— AI 大模型的信息处理最小单元 —— 来对所需的算力进行一次费米估算。
+                </p>
+
+                <div class="card-grid">
+                    <div class="card card-green">
+                        <span class="card-icon">🧬</span>
+                        <span class="card-token">~10<sup>16</sup> Tokens</span>
+                        <h3 class="card-title">知识摄入与模型训练</h3>
+                        <p class="card-desc">
+                            全人类医学文献约 10¹¹–10¹² Tokens，现有大模型已近乎吃透。真正的大头是百万级人类样本的高精度全生命周期多组学数据——全基因组、表观遗传、单细胞转录组——每人约 10¹⁰ Tokens。
+                        </p>
+                    </div>
+                    <div class="card card-green">
+                        <span class="card-icon">🔬</span>
+                        <span class="card-token">~10<sup>17</sup>–10<sup>18</sup> Tokens</span>
+                        <h3 class="card-title">研发推理与虚拟实验</h3>
+                        <p class="card-desc">
+                            10 万个 AI 医药学家 Agent 全天候不眠不休地推理——设计蛋白质、模拟分子对接、生成实验报告——每天每个 Agent 消耗 10⁸ Tokens。高强度攻关 10 年，叠加分子动力学仿真，直逼 10¹⁸ 量级。
+                        </p>
+                    </div>
+                </div>
+
+                <div class="bottleneck-block">
+                    <div class="bottleneck-label">Critical Bottleneck</div>
+                    <p class="bottleneck-text">
+                        Token 不是瓶颈。从全球算力增长曲线看，10¹⁶–10¹⁸ 量级的计算量在未来 <strong>10 到 15 年内</strong>完全可以达到——这相当于从头训练几百到几万个 GPT-4 级别模型。真正的致命瓶颈是<strong>物理时间的流逝</strong>：即使 AI 输出了完美的基因疗法方案，我们依然需要在小鼠身上等几年、在人体上等十几年完成临床试验。人类能否在有生之年跨越 LEV，取决于我们能多快将 Token 的输出转化为<strong>自动化、高通量的生物实验平台</strong>。
+                    </p>
+                </div>
+            </div>
+
+            <hr class="section-divider">
+
+            <!-- ========== SECTION 2: 泛计算费米估算 ========== -->
+            <div class="section-block">
+                <div class="section-label">02 / Universal Compute Fermi Estimation</div>
+                <h2 class="section-heading">文明天梯榜</h2>
+                <p class="section-desc">
+                    在未来的科学范式中，"Token"不再仅仅指代自然语言的一个词，而是作为<strong>信息处理与物理状态演化的最小计算单元</strong>。求解流体力学的一个三维网格、蛋白质的一段折叠轨迹、一次逻辑博弈的决策分支，都可以被映射为 Token。
+                </p>
+
+                <div class="formula-block">
+                    <div class="formula-label">Universal Compute Model</div>
+                    <p class="formula-text">
+                        T<span class="sym">_total</span> = T<span class="sym">_data</span> <span class="note">(全人类知识摄入)</span> + T<span class="sym">_research</span> <span class="note">(AI科学家阵列推理)</span> + T<span class="sym">_simulation</span> <span class="note">(物理/生物/逻辑虚拟沙盒)</span>
+                    </p>
+                </div>
+
+                <p class="section-desc" style="margin-bottom: 32px;">
+                    六个横跨理论计算机、宏观物理、微观量子力学和系统生物学的"文明相变点"，按 Token 消耗量级从低到高排列——一份残酷的数学账单。
+                </p>
+
+                <!-- Ladder Table -->
+                <table class="ladder-table">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th></th>
+                            <th>文明相变点</th>
+                            <th>Token 消耗</th>
+                            <th>计算本质</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="ladder-rank">1</td>
+                            <td class="ladder-icon">🧠</td>
+                            <td class="ladder-name">突破 AGI</td>
+                            <td class="ladder-tokens">~10<sup>16</sup></td>
+                            <td class="ladder-nature">知识压缩与逻辑链泛化。最"便宜"的奇点——全球巨头正在冲刺。</td>
+                        </tr>
+                        <tr>
+                            <td class="ladder-rank">2</td>
+                            <td class="ladder-icon">🚀</td>
+                            <td class="ladder-name">跨行星殖民</td>
+                            <td class="ladder-tokens">~10<sup>16.5</sup></td>
+                            <td class="ladder-nature">宏观运筹系统工程。算力极便宜，真正受限于化学燃料能量密度。</td>
+                        </tr>
+                        <tr>
+                            <td class="ladder-rank">3</td>
+                            <td class="ladder-icon">☀️</td>
+                            <td class="ladder-name">可控核聚变</td>
+                            <td class="ladder-tokens">~10<sup>17</sup></td>
+                            <td class="ladder-nature">磁流体力学偏微分方程。定律优美，解方程太难——AI 暴力降维打击效率最高的领域。</td>
+                        </tr>
+                        <tr>
+                            <td class="ladder-rank">4</td>
+                            <td class="ladder-icon">🧬</td>
+                            <td class="ladder-name">长寿逃逸速度</td>
+                            <td class="ladder-tokens">~10<sup>18</sup></td>
+                            <td class="ladder-nature">逆向破解 40 亿年进化的碳基生化网络——极低信噪比的"面条代码"。</td>
+                        </tr>
+                        <tr>
+                            <td class="ladder-rank">5</td>
+                            <td class="ladder-icon">⚛️</td>
+                            <td class="ladder-name">原子级制造</td>
+                            <td class="ladder-tokens">~10<sup>22</sup></td>
+                            <td class="ladder-nature">微观量子力学多体问题的维度灾难。每增加一个电子，计算复杂度指数爆炸。</td>
+                        </tr>
+                        <tr class="ladder-highlight">
+                            <td class="ladder-rank">6</td>
+                            <td class="ladder-icon">🛡️</td>
+                            <td class="ladder-name">ASI 对齐</td>
+                            <td class="ladder-tokens">≥10<sup>24</sup></td>
+                            <td class="ladder-nature">穷举一个极高维度智能体的所有恶意可能——对抗"神明"的算力无底洞。</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <!-- Insight: The Paradox -->
+                <div class="insight-block">
+                    <h3 class="insight-title">制造"神"的成本，远低于控制"神"的成本</h3>
+                    <p class="insight-body">
+                        从计算量上看，解决人类终极的物理和生物学问题——上火星、可控核聚变、长生不老——其实是<strong>"非常便宜的"</strong>。因为大自然是客观死板的，方程一旦写对，就不会主动变异来骗你。
+                        <br><br>
+                        唯独 ASI 对齐极其昂贵。你不是在解密自然，你是在<strong class="green">对抗神明</strong>。用有限的算力去穷尽一个超级智慧体无限的思想状态空间。
+                        <br><br>
+                        制造"神"的成本（<span class="green">10¹⁶ Token</span>）远远低于控制"神"的成本（<span class="green">10²⁴ Token</span>）。由于巨大的商业利益和国家安全博弈，人类极有可能会在<strong>还没有攒够算力搞懂"如何确保它 100% 安全"之前</strong>，就已经因为眼馋前五个奇点的红利——长生不老、无限能源——而选择<strong>冒险把超级智能提前开机</strong>。
+                    </p>
+                </div>
+
+                <!-- Detailed Cards -->
+                <div class="card-grid" style="grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));">
+                    <div class="card">
+                        <span class="card-icon">🧠</span>
+                        <span class="card-token">~10<sup>16</sup></span>
+                        <h3 class="card-title">AGI：点亮"外挂大脑"</h3>
+                        <p class="card-desc">纯粹的硅基认知构建——信息压缩与逻辑链泛化。100 万个 AI 实例在高维沙盒中自我博弈，产生超人类思维链。全球顶尖超算中心正在冲刺这个量级。</p>
+                    </div>
+                    <div class="card">
+                        <span class="card-icon">🚀</span>
+                        <span class="card-token">~10<sup>16.5</sup></span>
+                        <h3 class="card-title">跨行星殖民：多服务器运行</h3>
+                        <p class="card-desc">牛顿力学与轨道动力学早已成熟。10 万个 AI 航天工程师统筹规划，百万人口火星基地的蒙特卡洛沙盘推演。瓶颈不在算力——在齐奥尔科夫斯基火箭方程。</p>
+                    </div>
+                    <div class="card">
+                        <span class="card-icon">☀️</span>
+                        <span class="card-token">~10<sup>17</sup></span>
+                        <h3 class="card-title">可控核聚变：无限魔法值</h3>
+                        <p class="card-desc">AI 神经算子替代超算求解磁流体力学方程。10⁶ 个微网格、微秒级时间步长的托卡马克数字孪生。迭代 10 万种磁场控制策略与合金配方。</p>
+                    </div>
+                    <div class="card">
+                        <span class="card-icon">🧬</span>
+                        <span class="card-token">~10<sup>18</sup></span>
+                        <h3 class="card-title">长寿逃逸速度：去掉寿命倒计时</h3>
+                        <p class="card-desc">1000 万人全生命周期多组学数据摄入。跨尺度生物模拟——数万种蛋白质级联反应，避免"治好衰老却引发全身癌症"。生化网络模拟远超流体力学。</p>
+                    </div>
+                    <div class="card">
+                        <span class="card-icon">⚛️</span>
+                        <span class="card-token">~10<sup>22</sup></span>
+                        <h3 class="card-title">原子级制造：凭空造物</h3>
+                        <p class="card-desc">设计 10 万原子级纳米装配机械臂——飞秒级时间步长的量子化学模拟（DFT）。每跑一次虚拟测试就耗费 10¹⁶ Tokens，迭代百万次演化出完美的纳米齿轮组。</p>
+                    </div>
+                    <div class="card">
+                        <span class="card-icon">🛡️</span>
+                        <span class="card-token">≥10<sup>24</sup></span>
+                        <h3 class="card-title">ASI 对齐：不被神明反噬</h3>
+                        <p class="card-desc">数以亿计的"虚拟宇宙社会沙盒"，把未受约束的 ASI 投进去加速模拟几千年。在 10¹⁰⁰ 种极端边缘情况下，穷举它是否会得出"抹除人类是最优解"的结论。</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <footer class="footer">
+        我们这一代人，要亲手建造通往无限资源的阶梯。
+    </footer>
+
+    <script>
+        // ============================================================
+        //  Sunrise Earth — WebGL Animated Wallpaper
+        //  Recreates the Wallpaper Engine scene with:
+        //   1. Base image (wallhaven-748779.jpg)
+        //   2. Water ripple effect (normal-map UV distortion)
+        //   3. Water flow effect (animated cloud flow)
+        //   4. Pulse color effect with masks
+        //   5. Shooting star particles (Canvas 2D overlay)
+        // ============================================================
+
+        const BASE_PATH = 'materials/';
+
+        // --- Utility: load image as promise ---
+        function loadImage(src) {
+            return new Promise((resolve, reject) => {
+                const img = new Image();
+                img.onload = () => resolve(img);
+                img.onerror = () => reject(new Error('Failed to load: ' + src));
+                img.src = src;
+            });
+        }
+
+        // --- WebGL helpers ---
+        function createShader(gl, type, source) {
+            const shader = gl.createShader(type);
+            gl.shaderSource(shader, source);
+            gl.compileShader(shader);
+            if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
+                console.error('Shader compile error:', gl.getShaderInfoLog(shader));
+                gl.deleteShader(shader);
+                return null;
+            }
+            return shader;
+        }
+
+        function createProgram(gl, vsSource, fsSource) {
+            const vs = createShader(gl, gl.VERTEX_SHADER, vsSource);
+            const fs = createShader(gl, gl.FRAGMENT_SHADER, fsSource);
+            const prog = gl.createProgram();
+            gl.attachShader(prog, vs);
+            gl.attachShader(prog, fs);
+            gl.linkProgram(prog);
+            if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) {
+                console.error('Program link error:', gl.getProgramInfoLog(prog));
+                return null;
+            }
+            return prog;
+        }
+
+        function createTexture(gl, image, wrap = gl.REPEAT) {
+            const tex = gl.createTexture();
+            gl.bindTexture(gl.TEXTURE_2D, tex);
+            gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, image);
+            gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, wrap);
+            gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, wrap);
+            gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+            gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+            return tex;
+        }
+
+        function createFramebuffer(gl, width, height) {
+            const fb = gl.createFramebuffer();
+            gl.bindFramebuffer(gl.FRAMEBUFFER, fb);
+            const tex = gl.createTexture();
+            gl.bindTexture(gl.TEXTURE_2D, tex);
+            gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, width, height, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
+            gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+            gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+            gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+            gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+            gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, tex, 0);
+            gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+            return { framebuffer: fb, texture: tex };
+        }
+
+        // --- Vertex shader (shared) ---
+        const VS_PASSTHROUGH = `
+    attribute vec2 a_position;
+    attribute vec2 a_texCoord;
+    varying vec2 v_texCoord;
+    void main() {
+        gl_Position = vec4(a_position, 0.0, 1.0);
+        v_texCoord = a_texCoord;
+    }
+`;
+
+        // --- Fragment shader: Render base image ---
+        const FS_BASE = `
+    precision mediump float;
+    varying vec2 v_texCoord;
+    uniform sampler2D u_image;
+    void main() {
+        gl_FragColor = texture2D(u_image, v_texCoord);
+    }
+`;
+
+        // --- Fragment shader: Final output with camera shake + parallax ---
+        const FS_FINAL = `
+    precision mediump float;
+    varying vec2 v_texCoord;
+    uniform sampler2D u_image;
+    uniform vec2 u_offset; // camera shake + parallax combined offset
+    void main() {
+        vec2 uv = v_texCoord + u_offset;
+        // Slight zoom to hide edge clipping during shake/parallax
+        uv = (uv - 0.5) * 0.97 + 0.5;
+        gl_FragColor = texture2D(u_image, uv);
+    }
+`;
+
+        // --- Fragment shader: Water Ripple Effect ---
+        const FS_WATER_RIPPLE = `
+    precision mediump float;
+    varying vec2 v_texCoord;
+    uniform sampler2D u_framebuffer;
+    uniform sampler2D u_mask;
+    uniform sampler2D u_normalMap;
+    uniform float u_time;
+    uniform float u_strength;
+    uniform float u_animSpeed;
+    uniform float u_scale;
+    uniform float u_aspectRatio;
+
+    void main() {
+        vec2 uv = v_texCoord;
+        float mask = texture2D(u_mask, v_texCoord).r;
+
+        // Two scrolling normal map samples at different speeds/offsets
+        float speed2 = u_animSpeed * u_animSpeed;
+        vec2 rippleUV1 = v_texCoord * u_scale;
+        rippleUV1.x *= u_aspectRatio;
+        rippleUV1 += u_time * speed2;
+
+        vec2 rippleUV2 = v_texCoord * u_scale * 1.333;
+        rippleUV2.x *= u_aspectRatio;
+        rippleUV2 -= u_time * speed2;
+
+        vec3 n1 = texture2D(u_normalMap, rippleUV1).xyz * 2.0 - 1.0;
+        vec3 n2 = texture2D(u_normalMap, rippleUV2).xyz * 2.0 - 1.0;
+        vec3 normal = normalize(vec3(n1.xy + n2.xy, n1.z));
+
+        uv += normal.xy * u_strength * u_strength * mask;
+
+        gl_FragColor = texture2D(u_framebuffer, uv);
+    }
+`;
+
+        // --- Fragment shader: Water Flow Effect ---
+        const FS_WATER_FLOW = `
+    precision mediump float;
+    varying vec2 v_texCoord;
+    uniform sampler2D u_framebuffer;
+    uniform sampler2D u_flowMap;
+    uniform sampler2D u_flowPhase;
+    uniform float u_time;
+    uniform float u_flowSpeed;
+    uniform float u_flowAmp;
+    uniform float u_flowPhaseScale;
+
+    void main() {
+        float flowPhase = texture2D(u_flowPhase, v_texCoord * u_flowPhaseScale).r - 0.5;
+        vec2 flowColors = texture2D(u_flowMap, v_texCoord).rg;
+        vec2 flowMask = (flowColors - vec2(0.498)) * 2.0;
+        float flowAmount = length(flowMask);
+
+        float cycle1 = fract(u_time * u_flowSpeed);
+        float cycle2 = fract(u_time * u_flowSpeed + 0.5);
+
+        float blend = 2.0 * abs(cycle1 - 0.5);
+        blend = smoothstep(max(0.0, flowPhase), min(1.0, 1.0 + flowPhase), blend);
+
+        vec2 offset1 = flowMask * u_flowAmp * 0.1 * cycle1;
+        vec2 offset2 = flowMask * u_flowAmp * 0.1 * cycle2;
+
+        vec4 albedo = texture2D(u_framebuffer, v_texCoord);
+        vec4 flow1 = texture2D(u_framebuffer, v_texCoord + offset1);
+        vec4 flow2 = texture2D(u_framebuffer, v_texCoord + offset2);
+        vec4 flowAlbedo = mix(flow1, flow2, blend);
+
+        gl_FragColor = mix(albedo, flowAlbedo, flowAmount);
+    }
+`;
+
+        // --- Fragment shader: Pulse Color Effect ---
+        const FS_PULSE = `
+    precision mediump float;
+    varying vec2 v_texCoord;
+    uniform sampler2D u_framebuffer;
+    uniform sampler2D u_mask;
+    uniform float u_time;
+    uniform float u_pulseSpeed;
+    uniform float u_pulseAmount;
+    uniform vec2 u_pulseBounds;
+    uniform vec3 u_tintLow;
+    uniform vec3 u_tintHigh;
+    uniform int u_pulseAlpha; // 0 = tint color, 1 = alpha pulse
+
+    void main() {
+        vec4 sample0 = texture2D(u_framebuffer, v_texCoord);
+        vec4 albedo = sample0;
+
+        float pulse = smoothstep(u_pulseBounds.x, u_pulseBounds.y,
+                        sin(u_time * u_pulseSpeed) * 0.5 + 0.5) * u_pulseAmount;
+
+        // Color pulse: blend between tintLow and tintHigh via "soft light" style
+        vec3 colorLow = albedo.rgb * u_tintLow;
+        vec3 colorHigh = albedo.rgb * u_tintHigh;
+        albedo.rgb = mix(colorLow, colorHigh, pulse);
+
+        if (u_pulseAlpha == 1) {
+            // No alpha pulse in this variant
+        }
+
+        float mask = texture2D(u_mask, v_texCoord).r;
+        albedo = mix(sample0, albedo, mask);
+
+        gl_FragColor = clamp(albedo, 0.0, 1.0);
+    }
+`;
+
+        // ============================================================
+        //  PARTICLE SYSTEMS (Canvas 2D overlay)
+        // ============================================================
+        class ParticleSystem {
+            constructor(canvas) {
+                this.canvas = canvas;
+                this.ctx = canvas.getContext('2d');
+                // Shooting stars
+                this.shootingStars = [];
+                this.glowParticles = [];
+                this.timeSinceEmit = 0;
+                this.emitInterval = 8; // shooting star every ~8 seconds
+                // Floating star dust
+                this.starDust = [];
+                this.resize();
+                this.initStarDust();
+            }
+
+            resize() {
+                this.canvas.width = window.innerWidth * window.devicePixelRatio;
+                this.canvas.height = window.innerHeight * window.devicePixelRatio;
+                this.ctx.setTransform(window.devicePixelRatio, 0, 0, window.devicePixelRatio, 0, 0);
+                this.w = window.innerWidth;
+                this.h = window.innerHeight;
+            }
+
+            // --- Floating star dust ---
+            initStarDust() {
+                this.starDust = [];
+                const count = 80;
+                for (let i = 0; i < count; i++) {
+                    this.starDust.push(this.createDust());
+                }
+            }
+
+            createDust() {
+                return {
+                    x: Math.random() * (this.w || 1920),
+                    y: Math.random() * (this.h || 1080),
+                    size: 0.5 + Math.random() * 2.0,
+                    baseAlpha: 0.2 + Math.random() * 0.6,
+                    twinkleSpeed: 0.5 + Math.random() * 2.0,
+                    twinkleOffset: Math.random() * Math.PI * 2,
+                    vx: (Math.random() - 0.5) * 3,  // slow drift
+                    vy: (Math.random() - 0.5) * 2,
+                };
+            }
+
+            // --- Shooting star ---
+            emitShootingStar() {
+                const x = Math.random() * this.w * 0.4;
+                const y = Math.random() * this.h * 0.45;
+                const lifetime = 6 + Math.random() * 2;
+                const speed = 750 + Math.random() * 250;
+                const size = 1.5 + Math.random() * 2.5;
+                const angle = 0.173; // ~10 degrees from scene.json
+
+                const p = {
+                    x, y,
+                    vx: Math.cos(angle) * speed,
+                    vy: Math.sin(angle) * speed,
+                    lifetime, age: 0, size,
+                    trail: [], maxTrail: 20,
+                };
+                this.shootingStars.push(p);
+
+                this.glowParticles.push({
+                    x, y, lifetime: 3, age: 0,
+                    size: 80 + Math.random() * 40,
+                    alpha: 0.4 + Math.random() * 0.15,
+                    parent: p,
+                });
+            }
+
+            update(dt) {
+                // Shooting star emission
+                this.timeSinceEmit += dt;
+                if (this.timeSinceEmit >= this.emitInterval) {
+                    this.timeSinceEmit = 0;
+                    this.emitShootingStar();
+                }
+
+                // Update shooting stars
+                const gravity = -40;
+                const drag = 0.1;
+                for (let i = this.shootingStars.length - 1; i >= 0; i--) {
+                    const p = this.shootingStars[i];
+                    p.age += dt;
+                    if (p.age >= p.lifetime) { this.shootingStars.splice(i, 1); continue; }
+                    p.vx -= p.vx * drag * dt;
+                    p.vy += gravity * dt;
+                    p.vy -= p.vy * drag * dt;
+                    p.x += p.vx * dt;
+                    p.y += p.vy * dt;
+                    p.trail.unshift({ x: p.x, y: p.y });
+                    if (p.trail.length > p.maxTrail) p.trail.pop();
+                }
+
+                // Update glow sprites
+                for (let i = this.glowParticles.length - 1; i >= 0; i--) {
+                    const g = this.glowParticles[i];
+                    g.age += dt;
+                    if (g.age >= g.lifetime) { this.glowParticles.splice(i, 1); continue; }
+                    if (g.parent) { g.x = g.parent.x; g.y = g.parent.y; }
+                }
+
+                // Update floating star dust
+                for (const d of this.starDust) {
+                    d.x += d.vx * dt;
+                    d.y += d.vy * dt;
+                    // Wrap around edges
+                    if (d.x < -5) d.x = this.w + 5;
+                    if (d.x > this.w + 5) d.x = -5;
+                    if (d.y < -5) d.y = this.h + 5;
+                    if (d.y > this.h + 5) d.y = -5;
+                }
+            }
+
+            draw(time) {
+                const ctx = this.ctx;
+                ctx.clearRect(0, 0, this.w, this.h);
+
+                // --- Draw floating star dust ---
+                for (const d of this.starDust) {
+                    const twinkle = Math.sin(time * d.twinkleSpeed + d.twinkleOffset) * 0.5 + 0.5;
+                    const alpha = d.baseAlpha * (0.3 + twinkle * 0.7);
+                    if (alpha < 0.05) continue;
+
+                    ctx.beginPath();
+                    ctx.arc(d.x, d.y, d.size, 0, Math.PI * 2);
+                    ctx.fillStyle = `rgba(255, 240, 200, ${alpha})`;
+                    ctx.fill();
+
+                    // Subtle warm glow for brighter stars
+                    if (d.size > 1.2 && alpha > 0.4) {
+                        ctx.beginPath();
+                        ctx.arc(d.x, d.y, d.size * 3, 0, Math.PI * 2);
+                        ctx.fillStyle = `rgba(255, 220, 160, ${alpha * 0.1})`;
+                        ctx.fill();
+                    }
+                }
+
+                // --- Draw shooting star glow sprites ---
+                for (const g of this.glowParticles) {
+                    const fadeIn = Math.min(1, g.age / 0.5);
+                    const fadeOut = Math.max(0, 1 - (g.age / g.lifetime));
+                    const alpha = g.alpha * fadeIn * fadeOut;
+                    const gradient = ctx.createRadialGradient(g.x, g.y, 0, g.x, g.y, g.size);
+                    gradient.addColorStop(0, `rgba(255, 255, 255, ${alpha * 0.6})`);
+                    gradient.addColorStop(0.3, `rgba(255, 220, 140, ${alpha * 0.3})`);
+                    gradient.addColorStop(1, 'rgba(255, 200, 100, 0)');
+                    ctx.fillStyle = gradient;
+                    ctx.fillRect(g.x - g.size, g.y - g.size, g.size * 2, g.size * 2);
+                }
+
+                // --- Draw shooting star trails ---
+                for (const p of this.shootingStars) {
+                    if (p.trail.length < 2) continue;
+                    const fadeIn = Math.min(1, p.age / 0.5);
+                    const fadeOut = Math.max(0, 1 - (p.age / p.lifetime));
+                    const alpha = fadeIn * fadeOut;
+
+                    ctx.beginPath();
+                    ctx.moveTo(p.trail[0].x, p.trail[0].y);
+                    for (let i = 1; i < p.trail.length; i++) {
+                        ctx.lineTo(p.trail[i].x, p.trail[i].y);
+                    }
+                    ctx.strokeStyle = `rgba(255, 255, 255, ${alpha})`;
+                    ctx.lineWidth = p.size;
+                    ctx.lineCap = 'round';
+                    ctx.lineJoin = 'round';
+                    ctx.stroke();
+
+                    for (let i = 0; i < p.trail.length; i++) {
+                        const t = 1 - i / p.trail.length;
+                        const r = p.size * t;
+                        if (r < 0.5) continue;
+                        ctx.beginPath();
+                        ctx.arc(p.trail[i].x, p.trail[i].y, r, 0, Math.PI * 2);
+                        ctx.fillStyle = `rgba(255, 255, 255, ${alpha * t * 0.5})`;
+                        ctx.fill();
+                    }
+                }
+            }
+        }
+
+        // ============================================================
+        //  MAIN
+        // ============================================================
+        async function main() {
+            // Load all textures
+            const [imgBase, imgRippleMask, imgRippleNormal, imgFlowMask, imgFlowPhase, imgPulseMask1, imgPulseMask2] = await Promise.all([
+                loadImage(BASE_PATH + 'wallhaven-748779.jpg'),
+                loadImage(BASE_PATH + 'masks/waterripple_mask_ee0d9bbc6d0516b8583c8fb3e841485c0b7ec4e8.png'),
+                loadImage(BASE_PATH + 'effects/waterripplenormal.png'),
+                loadImage(BASE_PATH + 'masks/waterflow_mask_bdbea347ab7838b0661ae6af118d7d24d301b354.png'),
+                loadImage(BASE_PATH + 'effects/waterflowphase.png'),
+                loadImage(BASE_PATH + 'masks/pulse_mask_15c0e340127e863c97e552f860f4a84c3cb6ab74.png'),
+                loadImage(BASE_PATH + 'masks/pulse_mask_36ce62bcec300a6727192313c920263bc9bc4096.png'),
+            ]);
+
+            // Create WebGL canvas
+            const glCanvas = document.createElement('canvas');
+            glCanvas.style.cssText = 'display:block;width:100%;height:100%;position:fixed;top:0;left:0;z-index:1;';
+            document.body.insertBefore(glCanvas, document.getElementById('particleCanvas'));
+
+            const gl = glCanvas.getContext('webgl', { antialias: false, preserveDrawingBuffer: false });
+            if (!gl) {
+                alert('WebGL not supported');
+                return;
+            }
+
+            // Resize handler
+            function resize() {
+                const dpr = window.devicePixelRatio || 1;
+                glCanvas.width = window.innerWidth * dpr;
+                glCanvas.height = window.innerHeight * dpr;
+            }
+            resize();
+            window.addEventListener('resize', resize);
+
+            // Fullscreen quad
+            const quadVerts = new Float32Array([
+                -1, -1, 0, 0,
+                1, -1, 1, 0,
+                -1, 1, 0, 1,
+                1, 1, 1, 1,
+            ]);
+            const quadBuf = gl.createBuffer();
+            gl.bindBuffer(gl.ARRAY_BUFFER, quadBuf);
+            gl.bufferData(gl.ARRAY_BUFFER, quadVerts, gl.STATIC_DRAW);
+
+            function setupQuadAttribs(prog) {
+                const posLoc = gl.getAttribLocation(prog, 'a_position');
+                const texLoc = gl.getAttribLocation(prog, 'a_texCoord');
+                gl.bindBuffer(gl.ARRAY_BUFFER, quadBuf);
+                gl.enableVertexAttribArray(posLoc);
+                gl.vertexAttribPointer(posLoc, 2, gl.FLOAT, false, 16, 0);
+                gl.enableVertexAttribArray(texLoc);
+                gl.vertexAttribPointer(texLoc, 2, gl.FLOAT, false, 16, 8);
+            }
+
+            // Create programs
+            const progBase = createProgram(gl, VS_PASSTHROUGH, FS_BASE);
+            const progFinal = createProgram(gl, VS_PASSTHROUGH, FS_FINAL);
+            const progRipple = createProgram(gl, VS_PASSTHROUGH, FS_WATER_RIPPLE);
+            const progFlow = createProgram(gl, VS_PASSTHROUGH, FS_WATER_FLOW);
+            const progPulse = createProgram(gl, VS_PASSTHROUGH, FS_PULSE);
+
+            // Flip Y for correct image orientation
+            gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
+
+            // Create textures
+            const texBase = createTexture(gl, imgBase, gl.CLAMP_TO_EDGE);
+            const texRippleMask = createTexture(gl, imgRippleMask, gl.CLAMP_TO_EDGE);
+            const texRippleNormal = createTexture(gl, imgRippleNormal, gl.REPEAT);
+            const texFlowMask = createTexture(gl, imgFlowMask, gl.CLAMP_TO_EDGE);
+            const texFlowPhase = createTexture(gl, imgFlowPhase, gl.REPEAT);
+            const texPulseMask1 = createTexture(gl, imgPulseMask1, gl.CLAMP_TO_EDGE);
+            const texPulseMask2 = createTexture(gl, imgPulseMask2, gl.CLAMP_TO_EDGE);
+
+            // Create ping-pong framebuffers
+            let fbWidth = glCanvas.width;
+            let fbHeight = glCanvas.height;
+            let fbA = createFramebuffer(gl, fbWidth, fbHeight);
+            let fbB = createFramebuffer(gl, fbWidth, fbHeight);
+
+            // Particle system
+            const particleCanvas = document.getElementById('particleCanvas');
+            const stars = new ParticleSystem(particleCanvas);
+            window.addEventListener('resize', () => {
+                stars.resize();
+                // Recreate framebuffers on resize
+                fbWidth = glCanvas.width;
+                fbHeight = glCanvas.height;
+                gl.deleteFramebuffer(fbA.framebuffer);
+                gl.deleteTexture(fbA.texture);
+                gl.deleteFramebuffer(fbB.framebuffer);
+                gl.deleteTexture(fbB.texture);
+                fbA = createFramebuffer(gl, fbWidth, fbHeight);
+                fbB = createFramebuffer(gl, fbWidth, fbHeight);
+            });
+
+            // Emit one star early for visual impact
+            setTimeout(() => stars.emit(), 3000);
+
+            // Hide loader
+            document.getElementById('loading').classList.add('hide');
+
+            // Scroll indicator: hide when scrolled
+            const scrollIndicator = document.getElementById('scrollIndicator');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 100) {
+                    scrollIndicator.classList.add('hidden');
+                } else {
+                    scrollIndicator.classList.remove('hidden');
+                }
+            });
+
+            // --- Camera shake parameters (toned down for subtlety) ---
+            const shakeAmplitude = 0.0004;  // very subtle offset
+            const shakeRoughness = 0.8;
+            const shakeSpeed = 1.2;
+
+            function cameraShake(time) {
+                // Multi-frequency noise-like oscillation
+                const s = shakeSpeed;
+                const r = shakeRoughness;
+                const a = shakeAmplitude;
+                const x = Math.sin(time * s * 1.0) * a
+                    + Math.sin(time * s * 2.3 + 1.7) * a * 0.5 * r
+                    + Math.sin(time * s * 4.1 + 3.2) * a * 0.25 * r * r;
+                const y = Math.cos(time * s * 1.3 + 0.5) * a
+                    + Math.cos(time * s * 2.7 + 2.1) * a * 0.5 * r
+                    + Math.cos(time * s * 3.7 + 4.8) * a * 0.25 * r * r;
+                return { x, y };
+            }
+
+            // --- Render loop ---
+            let lastTime = 0;
+            const aspectRatio = imgBase.width / imgBase.height;
+
+            function render(timestamp) {
+                requestAnimationFrame(render);
+                const time = timestamp * 0.001;
+                const dt = lastTime ? time - lastTime : 0.016;
+                lastTime = time;
+
+                const w = glCanvas.width;
+                const h = glCanvas.height;
+                gl.viewport(0, 0, w, h);
+
+                // === PASS 1: Draw base image to fbA ===
+                gl.bindFramebuffer(gl.FRAMEBUFFER, fbA.framebuffer);
+                gl.useProgram(progBase);
+                setupQuadAttribs(progBase);
+                gl.activeTexture(gl.TEXTURE0);
+                gl.bindTexture(gl.TEXTURE_2D, texBase);
+                gl.uniform1i(gl.getUniformLocation(progBase, 'u_image'), 0);
+                gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+
+                // === PASS 2: Water Ripple (fbA → fbB) ===
+                gl.bindFramebuffer(gl.FRAMEBUFFER, fbB.framebuffer);
+                gl.useProgram(progRipple);
+                setupQuadAttribs(progRipple);
+
+                gl.activeTexture(gl.TEXTURE0);
+                gl.bindTexture(gl.TEXTURE_2D, fbA.texture);
+                gl.uniform1i(gl.getUniformLocation(progRipple, 'u_framebuffer'), 0);
+
+                gl.activeTexture(gl.TEXTURE1);
+                gl.bindTexture(gl.TEXTURE_2D, texRippleMask);
+                gl.uniform1i(gl.getUniformLocation(progRipple, 'u_mask'), 1);
+
+                gl.activeTexture(gl.TEXTURE2);
+                gl.bindTexture(gl.TEXTURE_2D, texRippleNormal);
+                gl.uniform1i(gl.getUniformLocation(progRipple, 'u_normalMap'), 2);
+
+                gl.uniform1f(gl.getUniformLocation(progRipple, 'u_time'), time);
+                gl.uniform1f(gl.getUniformLocation(progRipple, 'u_strength'), 0.1);
+                gl.uniform1f(gl.getUniformLocation(progRipple, 'u_animSpeed'), 0.05); // from scene
+                gl.uniform1f(gl.getUniformLocation(progRipple, 'u_scale'), 0.5);    // from scene
+                gl.uniform1f(gl.getUniformLocation(progRipple, 'u_aspectRatio'), aspectRatio);
+                gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+
+                // === PASS 3: Water Flow (fbB → fbA) ===
+                gl.bindFramebuffer(gl.FRAMEBUFFER, fbA.framebuffer);
+                gl.useProgram(progFlow);
+                setupQuadAttribs(progFlow);
+
+                gl.activeTexture(gl.TEXTURE0);
+                gl.bindTexture(gl.TEXTURE_2D, fbB.texture);
+                gl.uniform1i(gl.getUniformLocation(progFlow, 'u_framebuffer'), 0);
+
+                gl.activeTexture(gl.TEXTURE1);
+                gl.bindTexture(gl.TEXTURE_2D, texFlowMask);
+                gl.uniform1i(gl.getUniformLocation(progFlow, 'u_flowMap'), 1);
+
+                gl.activeTexture(gl.TEXTURE2);
+                gl.bindTexture(gl.TEXTURE_2D, texFlowPhase);
+                gl.uniform1i(gl.getUniformLocation(progFlow, 'u_flowPhase'), 2);
+
+                gl.uniform1f(gl.getUniformLocation(progFlow, 'u_time'), time);
+                gl.uniform1f(gl.getUniformLocation(progFlow, 'u_flowSpeed'), 0.25);  // from scene
+                gl.uniform1f(gl.getUniformLocation(progFlow, 'u_flowAmp'), 0.15);   // from scene
+                gl.uniform1f(gl.getUniformLocation(progFlow, 'u_flowPhaseScale'), 10.0); // from scene
+                gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+
+                // === PASS 4: Pulse Base (fbA → fbB) — bass frequencies ===
+                gl.bindFramebuffer(gl.FRAMEBUFFER, fbB.framebuffer);
+                gl.useProgram(progPulse);
+                setupQuadAttribs(progPulse);
+
+                gl.activeTexture(gl.TEXTURE0);
+                gl.bindTexture(gl.TEXTURE_2D, fbA.texture);
+                gl.uniform1i(gl.getUniformLocation(progPulse, 'u_framebuffer'), 0);
+
+                gl.activeTexture(gl.TEXTURE1);
+                gl.bindTexture(gl.TEXTURE_2D, texPulseMask1);
+                gl.uniform1i(gl.getUniformLocation(progPulse, 'u_mask'), 1);
+
+                gl.uniform1f(gl.getUniformLocation(progPulse, 'u_time'), time);
+                gl.uniform1f(gl.getUniformLocation(progPulse, 'u_pulseSpeed'), 1.5);
+                gl.uniform1f(gl.getUniformLocation(progPulse, 'u_pulseAmount'), 1.0);
+                gl.uniform2f(gl.getUniformLocation(progPulse, 'u_pulseBounds'), 0.1, 1.5);
+                // tint_high = warm red glow for horizon
+                gl.uniform3f(gl.getUniformLocation(progPulse, 'u_tintLow'), 1.0, 1.0, 1.0);
+                gl.uniform3f(gl.getUniformLocation(progPulse, 'u_tintHigh'), 0.867, 0.161, 0.286);
+                gl.uniform1i(gl.getUniformLocation(progPulse, 'u_pulseAlpha'), 0);
+                gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+
+                // === PASS 5: Pulse Treble (fbB → fbA) — high frequencies ===
+                gl.bindFramebuffer(gl.FRAMEBUFFER, fbA.framebuffer);
+                gl.useProgram(progPulse);
+                setupQuadAttribs(progPulse);
+
+                gl.activeTexture(gl.TEXTURE0);
+                gl.bindTexture(gl.TEXTURE_2D, fbB.texture);
+                gl.uniform1i(gl.getUniformLocation(progPulse, 'u_framebuffer'), 0);
+
+                gl.activeTexture(gl.TEXTURE1);
+                gl.bindTexture(gl.TEXTURE_2D, texPulseMask2);
+                gl.uniform1i(gl.getUniformLocation(progPulse, 'u_mask'), 1);
+
+                gl.uniform1f(gl.getUniformLocation(progPulse, 'u_time'), time);
+                gl.uniform1f(gl.getUniformLocation(progPulse, 'u_pulseSpeed'), 2.5);
+                gl.uniform1f(gl.getUniformLocation(progPulse, 'u_pulseAmount'), 1.0);
+                gl.uniform2f(gl.getUniformLocation(progPulse, 'u_pulseBounds'), 0.1, 1.5);
+                // warm golden glow for treble
+                gl.uniform3f(gl.getUniformLocation(progPulse, 'u_tintLow'), 1.0, 1.0, 1.0);
+                gl.uniform3f(gl.getUniformLocation(progPulse, 'u_tintHigh'), 1.0, 0.867, 0.553);
+                gl.uniform1i(gl.getUniformLocation(progPulse, 'u_pulseAlpha'), 0);
+                gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+
+                // === Compute camera shake offset ===
+                const shake = cameraShake(time);
+
+                // === PASS 6: Final output to screen with camera shake ===
+                gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+                gl.useProgram(progFinal);
+                setupQuadAttribs(progFinal);
+                gl.activeTexture(gl.TEXTURE0);
+                gl.bindTexture(gl.TEXTURE_2D, fbA.texture);
+                gl.uniform1i(gl.getUniformLocation(progFinal, 'u_image'), 0);
+                gl.uniform2f(gl.getUniformLocation(progFinal, 'u_offset'), shake.x, -shake.y);
+                gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+
+                // Update and draw particles
+                stars.update(dt);
+                stars.draw(time);
+            }
+
+            requestAnimationFrame(render);
+        }
+
+        main().catch(err => {
+            console.error('Failed to initialize:', err);
+            document.getElementById('loading').innerHTML = `
+        <div style="color:#ef4444;font-size:16px;">⚠️ Failed to load</div>
+        <div style="color:#8899b0;font-size:13px;margin-top:8px;">${err.message}</div>
+    `;
+        });
+    </script>
+
+</body>
+
+</html>
