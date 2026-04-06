@@ -4,13 +4,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>无限资源 — 填平匮乏，直视命运</title>
-    <meta name="description"
-        content="我们这一代人要用技术填平世间所有的饥饿与匮乏。长寿逃逸速度、泛计算费米估算 — 文明天梯榜。">
+    <title>零零后科技</title>
+    <meta name="description" content="我们这一代人要用技术填平世间所有的饥饿与匮乏 — 长寿逃逸速度、泛计算费米估算、文明天梯榜">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
     <style>
         :root {
             --color-green: #3ecf8e;
@@ -53,23 +53,20 @@
             min-height: 100vh;
             background: #000;
             font-family: var(--font-primary);
-            font-size: 16px;
+            font-size: 17px;
             font-weight: 400;
             line-height: 1.5;
             color: var(--color-off-white);
             -webkit-font-smoothing: antialiased;
         }
 
-        canvas {
+        #particleCanvas {
             display: block;
             width: 100%;
             height: 100%;
             position: fixed;
             top: 0;
             left: 0;
-        }
-
-        #particleCanvas {
             z-index: 2;
             pointer-events: none;
         }
@@ -87,16 +84,16 @@
 
         .hero-text {
             text-align: center;
-            max-width: 800px;
-            padding: 0 32px;
+            max-width: 960px;
+            padding: 0 40px;
             pointer-events: auto;
         }
 
         .hero-manifesto {
             font-family: var(--font-primary);
-            font-size: 36px;
+            font-size: 48px;
             font-weight: 400;
-            line-height: 1.25;
+            line-height: 1.20;
             color: var(--color-off-white);
             margin-bottom: 0;
             opacity: 0;
@@ -110,11 +107,11 @@
 
         .hero-manifesto-sub {
             font-family: var(--font-primary);
-            font-size: 20px;
+            font-size: 30px;
             font-weight: 400;
             line-height: 1.56;
             color: var(--color-light-gray);
-            margin-top: 24px;
+            margin-top: 48px;
             opacity: 0;
             transform: translateY(16px);
             animation: heroFadeIn 2s ease forwards 1.4s;
@@ -165,8 +162,15 @@
         }
 
         @keyframes bounceArrow {
-            0%, 100% { transform: rotate(45deg) translateY(0); }
-            50% { transform: rotate(45deg) translateY(6px); }
+
+            0%,
+            100% {
+                transform: rotate(45deg) translateY(0);
+            }
+
+            50% {
+                transform: rotate(45deg) translateY(6px);
+            }
         }
 
         /* ===== CONTENT SECTION ===== */
@@ -200,7 +204,7 @@
 
         .section-heading {
             font-family: var(--font-primary);
-            font-size: 36px;
+            font-size: 40px;
             font-weight: 400;
             line-height: 1.25;
             color: var(--color-off-white);
@@ -208,12 +212,12 @@
         }
 
         .section-desc {
-            font-size: 16px;
+            font-size: 18px;
             font-weight: 400;
-            line-height: 1.56;
+            line-height: 1.6;
             color: var(--color-light-gray);
             margin-bottom: 48px;
-            max-width: 720px;
+            max-width: 800px;
         }
 
         .section-divider {
@@ -248,14 +252,24 @@
         }
 
         .card-icon {
-            font-size: 28px;
+            width: 36px;
+            height: 36px;
             margin-bottom: 16px;
-            display: block;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            font-size: 16px;
+            font-family: var(--font-mono);
+            font-weight: 400;
+            color: var(--color-green);
+            background: rgba(62, 207, 142, 0.08);
+            border: 1px solid rgba(62, 207, 142, 0.2);
         }
 
         .card-title {
             font-family: var(--font-primary);
-            font-size: 20px;
+            font-size: 22px;
             font-weight: 400;
             line-height: 1.33;
             letter-spacing: -0.16px;
@@ -264,15 +278,15 @@
         }
 
         .card-desc {
-            font-size: 14px;
+            font-size: 15px;
             color: var(--color-mid-gray);
-            line-height: 1.6;
+            line-height: 1.65;
             font-weight: 400;
         }
 
         .card-token {
             font-family: var(--font-mono);
-            font-size: 14px;
+            font-size: 15px;
             font-weight: 400;
             color: var(--color-green);
             margin-bottom: 12px;
@@ -300,21 +314,42 @@
         }
 
         .formula-text {
-            font-family: var(--font-mono);
-            font-size: 16px;
+            font-size: 18px;
             font-weight: 400;
             color: var(--color-off-white);
             line-height: 1.6;
             word-break: break-word;
+            overflow-x: auto;
         }
 
-        .formula-text .sym {
-            color: var(--color-green);
+        .formula-text .katex {
+            font-size: 1.15em;
         }
 
-        .formula-text .note {
+        .formula-text .katex .mord.text {
             color: var(--color-mid-gray);
+        }
+
+        .formula-annotation {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+            margin-top: 20px;
             font-size: 13px;
+            color: var(--color-mid-gray);
+            font-family: var(--font-mono);
+        }
+
+        .formula-annotation span {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .formula-annotation .sym {
+            color: var(--color-green);
+            font-weight: 500;
         }
 
         /* ===== LADDER TABLE ===== */
@@ -338,12 +373,12 @@
 
         .ladder-table td {
             font-family: var(--font-primary);
-            font-size: 15px;
+            font-size: 16px;
             font-weight: 400;
             color: var(--color-off-white);
-            padding: 16px;
+            padding: 18px 16px;
             border-bottom: 1px solid var(--color-dark-border);
-            vertical-align: top;
+            vertical-align: middle;
         }
 
         .ladder-table tr:last-child td {
@@ -359,9 +394,23 @@
         }
 
         .ladder-table .ladder-icon {
-            width: 40px;
+            width: 48px;
             text-align: center;
-            font-size: 20px;
+        }
+
+        .ladder-symbol {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-family: var(--font-mono);
+            font-weight: 400;
+            color: var(--color-green);
+            background: rgba(62, 207, 142, 0.08);
+            border: 1px solid rgba(62, 207, 142, 0.2);
         }
 
         .ladder-table .ladder-name {
@@ -400,7 +449,7 @@
 
         .insight-title {
             font-family: var(--font-primary);
-            font-size: 20px;
+            font-size: 22px;
             font-weight: 400;
             color: var(--color-off-white);
             margin-bottom: 16px;
@@ -408,7 +457,7 @@
         }
 
         .insight-body {
-            font-size: 15px;
+            font-size: 16px;
             font-weight: 400;
             line-height: 1.7;
             color: var(--color-light-gray);
@@ -443,7 +492,7 @@
         }
 
         .bottleneck-text {
-            font-size: 15px;
+            font-size: 16px;
             font-weight: 400;
             line-height: 1.7;
             color: var(--color-light-gray);
@@ -454,30 +503,326 @@
             font-weight: 500;
         }
 
-        /* ===== FOOTER ===== */
-        .footer {
+        /* ===== TOKEN CHART ===== */
+        .chart-block {
+            background: rgba(20, 20, 20, 0.85);
+            border: 1px solid var(--color-border-dark);
+            border-radius: 16px;
+            padding: 32px;
+            margin-bottom: 48px;
+            position: relative;
+        }
+
+        .chart-canvas-wrap {
+            position: relative;
+            width: 100%;
+            height: 420px;
+        }
+
+        #tokenChart {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+
+        .chart-tooltip {
+            position: absolute;
+            pointer-events: none;
+            background: var(--color-glass-dark);
+            border: 1px solid var(--color-green-border);
+            border-radius: 10px;
+            padding: 10px 16px;
+            font-family: var(--font-mono);
+            font-size: 13px;
+            color: var(--color-off-white);
+            opacity: 0;
+            transition: opacity 0.2s ease;
+            white-space: nowrap;
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            z-index: 20;
+            transform: translate(-50%, -100%);
+            margin-top: -12px;
+        }
+
+        .chart-tooltip.visible {
+            opacity: 1;
+        }
+
+        .chart-tooltip .tt-year {
+            color: var(--color-green);
+            font-weight: 500;
+            margin-bottom: 4px;
+        }
+
+        .chart-tooltip .tt-val {
+            color: var(--color-off-white);
+        }
+
+        .chart-tooltip .tt-type {
+            color: var(--color-mid-gray);
+            font-size: 11px;
+            margin-top: 2px;
+        }
+
+        .chart-legend {
+            display: flex;
+            gap: 24px;
+            justify-content: center;
+            margin-top: 20px;
+            font-family: var(--font-mono);
+            font-size: 12px;
+            color: var(--color-mid-gray);
+        }
+
+        .chart-legend-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .legend-line {
+            width: 24px;
+            height: 2px;
+            border-radius: 1px;
+        }
+
+        .legend-line.solid {
+            background: var(--color-green);
+        }
+
+        .legend-line.dashed {
+            background: repeating-linear-gradient(90deg, var(--color-green) 0, var(--color-green) 5px, transparent 5px, transparent 9px);
+        }
+
+        .legend-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+        }
+
+        .legend-dot.filled {
+            background: var(--color-green);
+        }
+
+        .legend-dot.hollow {
+            background: transparent;
+            border: 2px solid var(--color-green);
+        }
+
+        @media (max-width: 768px) {
+            .chart-canvas-wrap {
+                height: 300px;
+            }
+        }
+
+        /* ===== NAVBAR ===== */
+        .site-nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 50;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 40px;
+            height: 60px;
+            background: rgba(15, 15, 15, 0.7);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--color-dark-border);
+            transition: transform 0.35s ease, opacity 0.35s ease;
+        }
+
+        .site-nav.nav-hidden {
+            transform: translateY(-100%);
+            opacity: 0;
+        }
+
+        .nav-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .nav-logo {
+            font-family: var(--font-mono);
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--color-green);
+            letter-spacing: -0.5px;
+        }
+
+        .nav-brand-sub {
+            font-family: var(--font-mono);
+            font-size: 11px;
+            color: var(--color-mid-gray);
+            letter-spacing: 0.5px;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 28px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            font-family: var(--font-primary);
+            font-size: 13px;
+            font-weight: 400;
+            color: var(--color-mid-gray);
+            text-decoration: none;
+            letter-spacing: 0.3px;
+            transition: color 0.2s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--color-off-white);
+        }
+
+        @media (max-width: 768px) {
+            .site-nav {
+                padding: 0 20px;
+            }
+
+            .nav-links {
+                gap: 16px;
+            }
+
+            .nav-links a {
+                font-size: 12px;
+            }
+
+            .nav-brand-sub {
+                display: none;
+            }
+        }
+
+        /* ===== COMPANY FOOTER ===== */
+        .site-footer {
             position: relative;
             z-index: 5;
-            text-align: center;
-            padding: 40px 24px;
             background: var(--color-near-black);
             border-top: 1px solid var(--color-dark-border);
+            padding: 64px 40px 32px;
+        }
+
+        .footer-grid {
+            max-width: 960px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 48px;
+            margin-bottom: 48px;
+        }
+
+        .footer-col-title {
+            font-family: var(--font-mono);
+            font-size: 11px;
+            font-weight: 400;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            color: var(--color-green);
+            margin-bottom: 16px;
+        }
+
+        .footer-desc {
+            font-size: 14px;
             color: var(--color-mid-gray);
+            line-height: 1.7;
+            font-weight: 400;
+        }
+
+        .footer-desc strong {
+            color: var(--color-light-gray);
+            font-weight: 500;
+        }
+
+        .footer-list {
+            list-style: none;
+        }
+
+        .footer-list li {
+            font-size: 13px;
+            color: var(--color-mid-gray);
+            padding: 5px 0;
+            font-weight: 400;
+        }
+
+        .footer-list li::before {
+            content: '→ ';
+            color: var(--color-green);
+            opacity: 0.5;
+        }
+
+        .footer-bottom {
+            max-width: 960px;
+            margin: 0 auto;
+            padding-top: 24px;
+            border-top: 1px solid var(--color-dark-border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .footer-copy {
             font-size: 12px;
+            color: var(--color-mid-gray);
             font-weight: 400;
             letter-spacing: 0.3px;
         }
 
-        .footer a {
+        .footer-copy a {
             color: var(--color-green-link);
             text-decoration: none;
         }
 
+        .footer-slogan {
+            font-family: var(--font-mono);
+            font-size: 11px;
+            color: var(--color-mid-gray);
+            letter-spacing: 0.5px;
+            opacity: 0.6;
+        }
+
+        @media (max-width: 768px) {
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 32px;
+            }
+
+            .site-footer {
+                padding: 48px 20px 24px;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+
         /* ===== SCROLLBAR ===== */
-        ::-webkit-scrollbar { width: 4px; }
-        ::-webkit-scrollbar-track { background: transparent; }
-        ::-webkit-scrollbar-thumb { background: var(--color-border-dark); border-radius: 2px; }
-        ::-webkit-scrollbar-thumb:hover { background: var(--color-mid-border); }
+        ::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--color-border-dark);
+            border-radius: 2px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--color-mid-border);
+        }
 
         /* ===== LOADING ===== */
         #loading {
@@ -510,7 +855,9 @@
         }
 
         @keyframes spin {
-            to { transform: rotate(360deg); }
+            to {
+                transform: rotate(360deg);
+            }
         }
 
         .loader-text {
@@ -523,39 +870,48 @@
         /* ===== RESPONSIVE ===== */
         @media (max-width: 768px) {
             .hero-manifesto {
-                font-size: 24px;
+                font-size: 32px;
             }
+
             .hero-manifesto-sub {
-                font-size: 16px;
+                font-size: 18px;
             }
+
             .content-section {
                 padding: 80px 20px 60px;
             }
+
             .section-heading {
-                font-size: 28px;
+                font-size: 32px;
             }
+
             .card-grid {
                 grid-template-columns: 1fr;
                 gap: 16px;
             }
+
             .ladder-table .ladder-nature {
                 display: none;
             }
-            .ladder-table td, .ladder-table th {
+
+            .ladder-table td,
+            .ladder-table th {
                 padding: 12px 8px;
-                font-size: 13px;
+                font-size: 14px;
             }
+
             .formula-text {
-                font-size: 13px;
+                font-size: 15px;
             }
         }
 
         @media (max-width: 480px) {
             .hero-manifesto {
-                font-size: 20px;
+                font-size: 26px;
             }
+
             .section-heading {
-                font-size: 24px;
+                font-size: 28px;
             }
         }
     </style>
@@ -570,14 +926,27 @@
 
     <canvas id="particleCanvas"></canvas>
 
+    <!-- Navigation -->
+    <nav class="site-nav" id="siteNav">
+        <a href="#" class="nav-brand">
+            <span class="nav-logo">零零后科技</span>
+            <span class="nav-brand-sub">After Zero</span>
+        </a>
+        <ul class="nav-links">
+            <li><a href="#contentSection">研究</a></li>
+            <li><a href="#tokenChart">数据</a></li>
+            <li><a href="mailto:specialheart@foxmail.com">联系</a></li>
+        </ul>
+    </nav>
+
     <!-- Hero: first screen — manifesto over animated wallpaper -->
     <div class="hero-spacer">
         <div class="hero-text">
             <h1 class="hero-manifesto">
-                我们这一代人要用技术<span class="hero-em">填平</span>世间所有的饥饿与匮乏。
+                我们这一代人要用技术<br><span class="hero-em">填平</span>世间所有的饥饿与匮乏
             </h1>
             <p class="hero-manifesto-sub">
-                只有踩在无限资源的肩膀上，人类这个渺小的物种，才有底气去直视那个掌管生老病死的终极命运。
+                只有踩在无限资源的肩膀上，人类这个渺小的物种，<br>才有底气去直视那个掌管生老病死的终极命运
             </p>
         </div>
     </div>
@@ -597,7 +966,8 @@
                 <div class="section-label">01 / Longevity Escape Velocity</div>
                 <h2 class="section-heading">长寿逃逸速度</h2>
                 <p class="section-desc">
-                    每过去一年，如果科学技术能让人的预期寿命延长<strong>超过</strong>一年，人类就在理论上跨过了"永生"的临界点。这个概念被称为<strong>长寿逃逸速度（Longevity Escape Velocity, LEV）</strong>。
+                    每过去一年，如果科学技术能让人的预期寿命延长<strong>超过</strong>一年，人类就在理论上跨过了"永生"的临界点。这个概念被称为<strong>长寿逃逸速度（Longevity
+                        Escape Velocity, LEV）</strong>。
                 </p>
 
                 <p class="section-desc" style="margin-bottom: 24px;">
@@ -606,19 +976,21 @@
 
                 <div class="card-grid">
                     <div class="card card-green">
-                        <span class="card-icon">🧬</span>
+                        <span class="card-icon">Σd</span>
                         <span class="card-token">~10<sup>16</sup> Tokens</span>
                         <h3 class="card-title">知识摄入与模型训练</h3>
                         <p class="card-desc">
-                            全人类医学文献约 10¹¹–10¹² Tokens，现有大模型已近乎吃透。真正的大头是百万级人类样本的高精度全生命周期多组学数据——全基因组、表观遗传、单细胞转录组——每人约 10¹⁰ Tokens。
+                            全人类医学文献约 10¹¹–10¹² Tokens，现有大模型已近乎吃透。真正的大头是百万级人类样本的高精度全生命周期多组学数据——全基因组、表观遗传、单细胞转录组——每人约 10¹⁰
+                            Tokens。
                         </p>
                     </div>
                     <div class="card card-green">
-                        <span class="card-icon">🔬</span>
+                        <span class="card-icon">Δx</span>
                         <span class="card-token">~10<sup>17</sup>–10<sup>18</sup> Tokens</span>
                         <h3 class="card-title">研发推理与虚拟实验</h3>
                         <p class="card-desc">
-                            10 万个 AI 医药学家 Agent 全天候不眠不休地推理——设计蛋白质、模拟分子对接、生成实验报告——每天每个 Agent 消耗 10⁸ Tokens。高强度攻关 10 年，叠加分子动力学仿真，直逼 10¹⁸ 量级。
+                            10 万个 AI 医药学家 Agent 全天候不眠不休地推理——设计蛋白质、模拟分子对接、生成实验报告——每天每个 Agent 消耗 10⁸ Tokens。高强度攻关 10
+                            年，叠加分子动力学仿真，直逼 10¹⁸ 量级。
                         </p>
                     </div>
                 </div>
@@ -626,7 +998,10 @@
                 <div class="bottleneck-block">
                     <div class="bottleneck-label">Critical Bottleneck</div>
                     <p class="bottleneck-text">
-                        Token 不是瓶颈。从全球算力增长曲线看，10¹⁶–10¹⁸ 量级的计算量在未来 <strong>10 到 15 年内</strong>完全可以达到——这相当于从头训练几百到几万个 GPT-4 级别模型。真正的致命瓶颈是<strong>物理时间的流逝</strong>：即使 AI 输出了完美的基因疗法方案，我们依然需要在小鼠身上等几年、在人体上等十几年完成临床试验。人类能否在有生之年跨越 LEV，取决于我们能多快将 Token 的输出转化为<strong>自动化、高通量的生物实验平台</strong>。
+                        Token 不是瓶颈。从全球算力增长曲线看，10¹⁶–10¹⁸ 量级的计算量在未来 <strong>10 到 15 年内</strong>完全可以达到——这相当于从头训练几百到几万个
+                        GPT-4 级别模型。真正的致命瓶颈是<strong>物理时间的流逝</strong>：即使 AI
+                        输出了完美的基因疗法方案，我们依然需要在小鼠身上等几年、在人体上等十几年完成临床试验。人类能否在有生之年跨越 LEV，取决于我们能多快将 Token
+                        的输出转化为<strong>自动化、高通量的生物实验平台</strong>。
                     </p>
                 </div>
             </div>
@@ -638,14 +1013,18 @@
                 <div class="section-label">02 / Universal Compute Fermi Estimation</div>
                 <h2 class="section-heading">文明天梯榜</h2>
                 <p class="section-desc">
-                    在未来的科学范式中，"Token"不再仅仅指代自然语言的一个词，而是作为<strong>信息处理与物理状态演化的最小计算单元</strong>。求解流体力学的一个三维网格、蛋白质的一段折叠轨迹、一次逻辑博弈的决策分支，都可以被映射为 Token。
+                    在未来的科学范式中，"Token"不再仅仅指代自然语言的一个词，而是作为<strong>信息处理与物理状态演化的最小计算单元</strong>。求解流体力学的一个三维网格、蛋白质的一段折叠轨迹、一次逻辑博弈的决策分支，都可以被映射为
+                    Token。
                 </p>
 
                 <div class="formula-block">
                     <div class="formula-label">Universal Compute Model</div>
-                    <p class="formula-text">
-                        T<span class="sym">_total</span> = T<span class="sym">_data</span> <span class="note">(全人类知识摄入)</span> + T<span class="sym">_research</span> <span class="note">(AI科学家阵列推理)</span> + T<span class="sym">_simulation</span> <span class="note">(物理/生物/逻辑虚拟沙盒)</span>
-                    </p>
+                    <div class="formula-text" id="formulaTarget"></div>
+                    <div class="formula-annotation">
+                        <span><span class="sym">T_data</span> = 全人类知识摄入</span>
+                        <span><span class="sym">T_research</span> = AI科学家阵列推理</span>
+                        <span><span class="sym">T_sim</span> = 物理/生物/逻辑虚拟沙盒</span>
+                    </div>
                 </div>
 
                 <p class="section-desc" style="margin-bottom: 32px;">
@@ -666,42 +1045,42 @@
                     <tbody>
                         <tr>
                             <td class="ladder-rank">1</td>
-                            <td class="ladder-icon">🧠</td>
+                            <td class="ladder-icon"><span class="ladder-symbol">λ</span></td>
                             <td class="ladder-name">突破 AGI</td>
                             <td class="ladder-tokens">~10<sup>16</sup></td>
                             <td class="ladder-nature">知识压缩与逻辑链泛化。最"便宜"的奇点——全球巨头正在冲刺。</td>
                         </tr>
                         <tr>
                             <td class="ladder-rank">2</td>
-                            <td class="ladder-icon">🚀</td>
+                            <td class="ladder-icon"><span class="ladder-symbol">Δv</span></td>
                             <td class="ladder-name">跨行星殖民</td>
                             <td class="ladder-tokens">~10<sup>16.5</sup></td>
                             <td class="ladder-nature">宏观运筹系统工程。算力极便宜，真正受限于化学燃料能量密度。</td>
                         </tr>
                         <tr>
                             <td class="ladder-rank">3</td>
-                            <td class="ladder-icon">☀️</td>
+                            <td class="ladder-icon"><span class="ladder-symbol">∞E</span></td>
                             <td class="ladder-name">可控核聚变</td>
                             <td class="ladder-tokens">~10<sup>17</sup></td>
                             <td class="ladder-nature">磁流体力学偏微分方程。定律优美，解方程太难——AI 暴力降维打击效率最高的领域。</td>
                         </tr>
                         <tr>
                             <td class="ladder-rank">4</td>
-                            <td class="ladder-icon">🧬</td>
+                            <td class="ladder-icon"><span class="ladder-symbol">Σd</span></td>
                             <td class="ladder-name">长寿逃逸速度</td>
                             <td class="ladder-tokens">~10<sup>18</sup></td>
                             <td class="ladder-nature">逆向破解 40 亿年进化的碳基生化网络——极低信噪比的"面条代码"。</td>
                         </tr>
                         <tr>
                             <td class="ladder-rank">5</td>
-                            <td class="ladder-icon">⚛️</td>
+                            <td class="ladder-icon"><span class="ladder-symbol">Ψn</span></td>
                             <td class="ladder-name">原子级制造</td>
                             <td class="ladder-tokens">~10<sup>22</sup></td>
                             <td class="ladder-nature">微观量子力学多体问题的维度灾难。每增加一个电子，计算复杂度指数爆炸。</td>
                         </tr>
                         <tr class="ladder-highlight">
                             <td class="ladder-rank">6</td>
-                            <td class="ladder-icon">🛡️</td>
+                            <td class="ladder-icon"><span class="ladder-symbol">⊘</span></td>
                             <td class="ladder-name">ASI 对齐</td>
                             <td class="ladder-tokens">≥10<sup>24</sup></td>
                             <td class="ladder-nature">穷举一个极高维度智能体的所有恶意可能——对抗"神明"的算力无底洞。</td>
@@ -717,47 +1096,87 @@
                         <br><br>
                         唯独 ASI 对齐极其昂贵。你不是在解密自然，你是在<strong class="green">对抗神明</strong>。用有限的算力去穷尽一个超级智慧体无限的思想状态空间。
                         <br><br>
-                        制造"神"的成本（<span class="green">10¹⁶ Token</span>）远远低于控制"神"的成本（<span class="green">10²⁴ Token</span>）。由于巨大的商业利益和国家安全博弈，人类极有可能会在<strong>还没有攒够算力搞懂"如何确保它 100% 安全"之前</strong>，就已经因为眼馋前五个奇点的红利——长生不老、无限能源——而选择<strong>冒险把超级智能提前开机</strong>。
+                        制造"神"的成本（<span class="green">10¹⁶ Token</span>）远远低于控制"神"的成本（<span class="green">10²⁴
+                            Token</span>）。由于巨大的商业利益和国家安全博弈，人类极有可能会在<strong>还没有攒够算力搞懂"如何确保它 100%
+                            安全"之前</strong>，就已经因为眼馋前五个奇点的红利——长生不老、无限能源——而选择<strong>冒险把超级智能提前开机</strong>。
                     </p>
                 </div>
 
                 <!-- Detailed Cards -->
                 <div class="card-grid" style="grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));">
                     <div class="card">
-                        <span class="card-icon">🧠</span>
+                        <span class="card-icon">λ</span>
                         <span class="card-token">~10<sup>16</sup></span>
                         <h3 class="card-title">AGI：点亮"外挂大脑"</h3>
                         <p class="card-desc">纯粹的硅基认知构建——信息压缩与逻辑链泛化。100 万个 AI 实例在高维沙盒中自我博弈，产生超人类思维链。全球顶尖超算中心正在冲刺这个量级。</p>
                     </div>
                     <div class="card">
-                        <span class="card-icon">🚀</span>
+                        <span class="card-icon">Δv</span>
                         <span class="card-token">~10<sup>16.5</sup></span>
                         <h3 class="card-title">跨行星殖民：多服务器运行</h3>
-                        <p class="card-desc">牛顿力学与轨道动力学早已成熟。10 万个 AI 航天工程师统筹规划，百万人口火星基地的蒙特卡洛沙盘推演。瓶颈不在算力——在齐奥尔科夫斯基火箭方程。</p>
+                        <p class="card-desc">牛顿力学与轨道动力学早已成熟。10 万个 AI 航天工程师统筹规划，百万人口火星基地的蒙特卡洛沙盘推演。瓶颈不在算力——在齐奥尔科夫斯基火箭方程。
+                        </p>
                     </div>
                     <div class="card">
-                        <span class="card-icon">☀️</span>
+                        <span class="card-icon">∞E</span>
                         <span class="card-token">~10<sup>17</sup></span>
                         <h3 class="card-title">可控核聚变：无限魔法值</h3>
                         <p class="card-desc">AI 神经算子替代超算求解磁流体力学方程。10⁶ 个微网格、微秒级时间步长的托卡马克数字孪生。迭代 10 万种磁场控制策略与合金配方。</p>
                     </div>
                     <div class="card">
-                        <span class="card-icon">🧬</span>
+                        <span class="card-icon">Σd</span>
                         <span class="card-token">~10<sup>18</sup></span>
                         <h3 class="card-title">长寿逃逸速度：去掉寿命倒计时</h3>
                         <p class="card-desc">1000 万人全生命周期多组学数据摄入。跨尺度生物模拟——数万种蛋白质级联反应，避免"治好衰老却引发全身癌症"。生化网络模拟远超流体力学。</p>
                     </div>
                     <div class="card">
-                        <span class="card-icon">⚛️</span>
+                        <span class="card-icon">Ψn</span>
                         <span class="card-token">~10<sup>22</sup></span>
                         <h3 class="card-title">原子级制造：凭空造物</h3>
-                        <p class="card-desc">设计 10 万原子级纳米装配机械臂——飞秒级时间步长的量子化学模拟（DFT）。每跑一次虚拟测试就耗费 10¹⁶ Tokens，迭代百万次演化出完美的纳米齿轮组。</p>
+                        <p class="card-desc">设计 10 万原子级纳米装配机械臂——飞秒级时间步长的量子化学模拟（DFT）。每跑一次虚拟测试就耗费 10¹⁶
+                            Tokens，迭代百万次演化出完美的纳米齿轮组。</p>
                     </div>
                     <div class="card">
-                        <span class="card-icon">🛡️</span>
+                        <span class="card-icon">⊘</span>
                         <span class="card-token">≥10<sup>24</sup></span>
                         <h3 class="card-title">ASI 对齐：不被神明反噬</h3>
-                        <p class="card-desc">数以亿计的"虚拟宇宙社会沙盒"，把未受约束的 ASI 投进去加速模拟几千年。在 10¹⁰⁰ 种极端边缘情况下，穷举它是否会得出"抹除人类是最优解"的结论。</p>
+                        <p class="card-desc">数以亿计的"虚拟宇宙社会沙盒"，把未受约束的 ASI 投进去加速模拟几千年。在 10¹⁰⁰
+                            种极端边缘情况下，穷举它是否会得出"抹除人类是最优解"的结论。</p>
+                    </div>
+                </div>
+            </div>
+
+            <hr class="section-divider">
+
+            <!-- ========== SECTION 3: 全球 Token 增长曲线 ========== -->
+            <div class="section-block">
+                <div class="section-label">03 / Global Token Growth</div>
+                <h2 class="section-heading">全球 Token 增长曲线</h2>
+                <p class="section-desc" style="margin-bottom: 32px;">
+                    从 2022 年 ChatGPT 发布前夕的一滴水，到 2024 年确认的 677 万亿 Token 湖泊，再到 2030 年预测的 77,000 万亿 Token
+                    海洋——以对数尺度呈现人类算力消耗的 <strong>J 型爆炸曲线</strong>。
+                </p>
+
+                <div class="chart-block">
+                    <div class="chart-canvas-wrap">
+                        <canvas id="tokenChart"></canvas>
+                        <div class="chart-tooltip" id="chartTooltip">
+                            <div class="tt-year"></div>
+                            <div class="tt-val"></div>
+                            <div class="tt-type"></div>
+                        </div>
+                    </div>
+                    <div class="chart-legend">
+                        <div class="chart-legend-item">
+                            <span class="legend-line solid"></span>
+                            <span class="legend-dot filled"></span>
+                            实际 / 近实际
+                        </div>
+                        <div class="chart-legend-item">
+                            <span class="legend-line dashed"></span>
+                            <span class="legend-dot hollow"></span>
+                            预测
+                        </div>
                     </div>
                 </div>
             </div>
@@ -765,8 +1184,36 @@
         </div>
     </div>
 
-    <footer class="footer">
-        我们这一代人，要亲手建造通往无限资源的阶梯。
+    <footer class="site-footer">
+        <div class="footer-grid">
+            <div>
+                <div class="footer-col-title">About</div>
+                <p class="footer-desc">
+                    <strong>零零后（北京）科技有限公司</strong><br>
+                    成立于 2019 年，由 00 后创始人在北京中关村注册。历经政务信息化、知识产权积累阶段，曾获<strong>中关村高新技术企业</strong>认证、<strong>雏鹰人才</strong>研发补贴，入驻中关村软件园。
+                </p>
+            </div>
+            <div>
+                <div class="footer-col-title">Tech Focus</div>
+                <ul class="footer-list">
+                    <li>人形机器人应用开发</li>
+                    <li>机器狗工业落地</li>
+                    <li>AI Agent 系统</li>
+                </ul>
+            </div>
+            <div>
+                <div class="footer-col-title">Contact</div>
+                <ul class="footer-list" style="list-style:none;">
+                    <li>北京 · 深圳</li>
+                    <li>specialheart@foxmail.com</li>
+                    <li>00make.com</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span class="footer-copy">© 2019–2026 零零后（北京）科技有限公司 · 京ICP备19020229号</span>
+            <span class="footer-slogan">After Zero — 零之后，一切重新开始</span>
+        </div>
     </footer>
 
     <script>
@@ -1452,6 +1899,336 @@
         <div style="color:#8899b0;font-size:13px;margin-top:8px;">${err.message}</div>
     `;
         });
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            var el = document.getElementById('formulaTarget');
+            if (el && typeof katex !== 'undefined') {
+                katex.render(
+                    'T_{\\text{total}} = T_{\\text{data}} + T_{\\text{research}} + T_{\\text{simulation}}',
+                    el,
+                    { displayMode: true, throwOnError: false }
+                );
+            }
+        });
+    </script>
+
+    <!-- Token Growth Chart -->
+    <script>
+        (function () {
+            const DATA = [
+                { year: 2022, tokens: 0.3, type: 'actual', label: '≈0.3 万亿', note: 'ChatGPT发布元年' },
+                { year: 2023, tokens: 30, type: 'actual', label: '≈30 万亿', note: '大规模普及起始' },
+                { year: 2024, tokens: 677, type: 'actual', label: '677 万亿', note: '实际确认' },
+                { year: 2025, tokens: 2092, type: 'actual', label: '2,092 万亿', note: 'Tirias预测·近实际' },
+                { year: 2026, tokens: 6500, type: 'forecast', label: '~6,500 万亿', note: '保守-乐观中值' },
+                { year: 2027, tokens: 20000, type: 'forecast', label: '~20,000 万亿', note: '趋势外推' },
+                { year: 2028, tokens: 35000, type: 'forecast', label: '~35,000 万亿', note: '趋势外推' },
+                { year: 2029, tokens: 55000, type: 'forecast', label: '~55,000 万亿', note: '趋势外推' },
+                { year: 2030, tokens: 77000, type: 'forecast', label: '77,000 万亿', note: 'Tirias 2030预测' }
+            ];
+
+            const GREEN = '#3ecf8e';
+            const GREEN_DIM = 'rgba(62,207,142,0.15)';
+            const GREEN_GLOW = 'rgba(62,207,142,0.35)';
+            const GRID = 'rgba(255,255,255,0.06)';
+            const LABEL_COLOR = '#898989';
+            const WHITE = '#fafafa';
+
+            const canvas = document.getElementById('tokenChart');
+            const ctx = canvas.getContext('2d');
+            const tooltip = document.getElementById('chartTooltip');
+            const ttYear = tooltip.querySelector('.tt-year');
+            const ttVal = tooltip.querySelector('.tt-val');
+            const ttType = tooltip.querySelector('.tt-type');
+
+            let animProgress = 0;
+            let animStarted = false;
+            let animFrame = null;
+            const DPR = window.devicePixelRatio || 1;
+
+            const PAD = { top: 40, right: 30, bottom: 50, left: 80 };
+
+            function resize() {
+                const rect = canvas.parentElement.getBoundingClientRect();
+                canvas.width = rect.width * DPR;
+                canvas.height = rect.height * DPR;
+                canvas.style.width = rect.width + 'px';
+                canvas.style.height = rect.height + 'px';
+                ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+            }
+
+            function W() { return canvas.width / DPR; }
+            function H() { return canvas.height / DPR; }
+
+            const minYear = 2022, maxYear = 2030;
+            const logMin = Math.log10(0.1), logMax = Math.log10(100000);
+
+            function xPos(year) {
+                return PAD.left + (year - minYear) / (maxYear - minYear) * (W() - PAD.left - PAD.right);
+            }
+            function yPos(tokens) {
+                const logVal = Math.log10(Math.max(tokens, 0.1));
+                return PAD.top + (1 - (logVal - logMin) / (logMax - logMin)) * (H() - PAD.top - PAD.bottom);
+            }
+
+            function drawGrid() {
+                ctx.save();
+                // Y grid lines (powers of 10)
+                const powers = [-1, 0, 1, 2, 3, 4, 5];
+                const labelsY = ['0.1', '1', '10', '100', '1K', '10K', '100K'];
+                ctx.font = '11px "Source Code Pro", monospace';
+                ctx.textAlign = 'right';
+                ctx.textBaseline = 'middle';
+                for (let i = 0; i < powers.length; i++) {
+                    const y = yPos(Math.pow(10, powers[i]));
+                    ctx.strokeStyle = GRID;
+                    ctx.lineWidth = 1;
+                    ctx.beginPath();
+                    ctx.moveTo(PAD.left, y);
+                    ctx.lineTo(W() - PAD.right, y);
+                    ctx.stroke();
+                    ctx.fillStyle = LABEL_COLOR;
+                    ctx.fillText(labelsY[i], PAD.left - 12, y);
+                }
+                // Y axis label
+                ctx.save();
+                ctx.translate(14, H() / 2);
+                ctx.rotate(-Math.PI / 2);
+                ctx.textAlign = 'center';
+                ctx.font = '11px "Source Code Pro", monospace';
+                ctx.fillStyle = LABEL_COLOR;
+                ctx.fillText('万亿 Tokens (log)', 0, 0);
+                ctx.restore();
+
+                // X grid lines (years)
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'top';
+                for (let yr = minYear; yr <= maxYear; yr++) {
+                    const x = xPos(yr);
+                    ctx.strokeStyle = GRID;
+                    ctx.lineWidth = 1;
+                    ctx.beginPath();
+                    ctx.moveTo(x, PAD.top);
+                    ctx.lineTo(x, H() - PAD.bottom);
+                    ctx.stroke();
+                    ctx.fillStyle = LABEL_COLOR;
+                    ctx.font = '12px "Source Code Pro", monospace';
+                    ctx.fillText(yr.toString(), x, H() - PAD.bottom + 12);
+                }
+                ctx.restore();
+            }
+
+            function lerp(a, b, t) { return a + (b - a) * t; }
+
+            function drawChart(progress) {
+                ctx.clearRect(0, 0, W(), H());
+                drawGrid();
+
+                const totalPts = DATA.length;
+                const visibleCount = Math.min(totalPts, Math.floor(progress * totalPts) + 1);
+                const lastFrac = (progress * totalPts) - Math.floor(progress * totalPts);
+
+                // Build visible points
+                const pts = [];
+                for (let i = 0; i < visibleCount && i < totalPts; i++) {
+                    const d = DATA[i];
+                    let px = xPos(d.year);
+                    let py = yPos(d.tokens);
+                    if (i === visibleCount - 1 && visibleCount < totalPts && progress < 1) {
+                        const prev = DATA[Math.max(0, i - 1)];
+                        const prevX = xPos(prev.year);
+                        const prevY = yPos(prev.tokens);
+                        px = lerp(prevX, px, lastFrac);
+                        py = lerp(prevY, py, lastFrac);
+                    }
+                    pts.push({ x: px, y: py, data: d, final: i < visibleCount - 1 || progress >= 1 });
+                }
+
+                if (pts.length < 2) return;
+
+                // Gradient fill under curve
+                ctx.save();
+                ctx.beginPath();
+                ctx.moveTo(pts[0].x, H() - PAD.bottom);
+                for (const p of pts) ctx.lineTo(p.x, p.y);
+                ctx.lineTo(pts[pts.length - 1].x, H() - PAD.bottom);
+                ctx.closePath();
+                const grad = ctx.createLinearGradient(0, PAD.top, 0, H() - PAD.bottom);
+                grad.addColorStop(0, GREEN_GLOW);
+                grad.addColorStop(1, 'rgba(62,207,142,0.0)');
+                ctx.fillStyle = grad;
+                ctx.fill();
+                ctx.restore();
+
+                // Draw lines — actual solid, forecast dashed
+                // Find split index (last actual)
+                let splitIdx = 0;
+                for (let i = 0; i < pts.length; i++) {
+                    if (pts[i].data && pts[i].data.type === 'actual') splitIdx = i;
+                }
+
+                // Glow effect
+                ctx.save();
+                ctx.strokeStyle = GREEN_GLOW;
+                ctx.lineWidth = 6;
+                ctx.lineJoin = 'round';
+                ctx.lineCap = 'round';
+                ctx.beginPath();
+                ctx.moveTo(pts[0].x, pts[0].y);
+                for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i].x, pts[i].y);
+                ctx.stroke();
+                ctx.restore();
+
+                // Solid line (actual data)
+                ctx.save();
+                ctx.strokeStyle = GREEN;
+                ctx.lineWidth = 2.5;
+                ctx.lineJoin = 'round';
+                ctx.lineCap = 'round';
+                ctx.beginPath();
+                ctx.moveTo(pts[0].x, pts[0].y);
+                for (let i = 1; i <= splitIdx && i < pts.length; i++) {
+                    ctx.lineTo(pts[i].x, pts[i].y);
+                }
+                ctx.stroke();
+                ctx.restore();
+
+                // Dashed line (forecast)
+                if (splitIdx < pts.length - 1) {
+                    ctx.save();
+                    ctx.strokeStyle = GREEN;
+                    ctx.lineWidth = 2.5;
+                    ctx.lineJoin = 'round';
+                    ctx.lineCap = 'round';
+                    ctx.setLineDash([8, 6]);
+                    ctx.beginPath();
+                    ctx.moveTo(pts[splitIdx].x, pts[splitIdx].y);
+                    for (let i = splitIdx + 1; i < pts.length; i++) {
+                        ctx.lineTo(pts[i].x, pts[i].y);
+                    }
+                    ctx.stroke();
+                    ctx.setLineDash([]);
+                    ctx.restore();
+                }
+
+                // Draw dots
+                for (const p of pts) {
+                    if (!p.final) continue;
+                    ctx.save();
+                    const isActual = p.data && p.data.type === 'actual';
+                    // Outer glow
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, 8, 0, Math.PI * 2);
+                    ctx.fillStyle = 'rgba(62,207,142,0.15)';
+                    ctx.fill();
+                    // Dot
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, 4.5, 0, Math.PI * 2);
+                    if (isActual) {
+                        ctx.fillStyle = GREEN;
+                        ctx.fill();
+                    } else {
+                        ctx.strokeStyle = GREEN;
+                        ctx.lineWidth = 2;
+                        ctx.fillStyle = '#141414';
+                        ctx.fill();
+                        ctx.stroke();
+                    }
+                    ctx.restore();
+                }
+            }
+
+            // Animate in
+            function animate(timestamp) {
+                if (!animate.start) animate.start = timestamp;
+                const elapsed = timestamp - animate.start;
+                const duration = 2200;
+                animProgress = Math.min(1, elapsed / duration);
+                // Ease out cubic
+                const t = 1 - Math.pow(1 - animProgress, 3);
+                drawChart(t);
+                if (animProgress < 1) {
+                    animFrame = requestAnimationFrame(animate);
+                }
+            }
+
+            // Intersection observer to trigger animation on scroll
+            const observer = new IntersectionObserver(function (entries) {
+                entries.forEach(function (entry) {
+                    if (entry.isIntersecting && !animStarted) {
+                        animStarted = true;
+                        resize();
+                        animate.start = null;
+                        animFrame = requestAnimationFrame(animate);
+                    }
+                });
+            }, { threshold: 0.3 });
+
+            observer.observe(canvas.parentElement);
+
+            // Tooltip
+            canvas.addEventListener('mousemove', function (e) {
+                if (animProgress < 1) return;
+                const rect = canvas.getBoundingClientRect();
+                const mx = e.clientX - rect.left;
+                const my = e.clientY - rect.top;
+                let closest = null;
+                let minDist = Infinity;
+                for (const d of DATA) {
+                    const px = xPos(d.year);
+                    const py = yPos(d.tokens);
+                    const dist = Math.sqrt((mx - px) ** 2 + (my - py) ** 2);
+                    if (dist < minDist) { minDist = dist; closest = { d, px, py }; }
+                }
+                if (closest && minDist < 40) {
+                    ttYear.textContent = closest.d.year;
+                    ttVal.textContent = closest.d.label;
+                    ttType.textContent = closest.d.type === 'actual' ? '✓ ' + closest.d.note : '◇ ' + closest.d.note;
+                    tooltip.style.left = closest.px + 'px';
+                    tooltip.style.top = closest.py + 'px';
+                    tooltip.classList.add('visible');
+                    canvas.style.cursor = 'crosshair';
+                } else {
+                    tooltip.classList.remove('visible');
+                    canvas.style.cursor = 'default';
+                }
+            });
+
+            canvas.addEventListener('mouseleave', function () {
+                tooltip.classList.remove('visible');
+                canvas.style.cursor = 'default';
+            });
+
+            // Responsive
+            let resizeTimer;
+            window.addEventListener('resize', function () {
+                clearTimeout(resizeTimer);
+                resizeTimer = setTimeout(function () {
+                    resize();
+                    drawChart(animProgress >= 1 ? 1 : animProgress);
+                }, 100);
+            });
+        })();
+    </script>
+
+    <!-- Navbar scroll behavior -->
+    <script>
+        (function () {
+            var nav = document.getElementById('siteNav');
+            var lastY = 0;
+            window.addEventListener('scroll', function () {
+                var y = window.scrollY;
+                if (y > 120 && y > lastY) {
+                    nav.classList.add('nav-hidden');
+                } else {
+                    nav.classList.remove('nav-hidden');
+                }
+                lastY = y;
+            }, { passive: true });
+        })();
     </script>
 
 </body>
